@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Liquid Glass Template</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#10B981',
+                        accent: '#EC4899',
+                        dark: '#1E293B',
+                        light: '#F8FAFC'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .glass {
+                background: rgba(255, 255, 255, 0.15);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15),
+                            inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+                transition: all 0.3s ease;
+            }
+            .glass-dark {
+                background: rgba(15, 23, 42, 0.65);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2),
+                            inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+            }
+            .liquid-shape {
+                border-radius: 62% 38% 73% 27% / 45% 45% 55% 55%;
+                animation: liquid-morph 8s ease-in-out infinite;
+            }
+            .liquid-shape-2 {
+                border-radius: 38% 62% 27% 73% / 55% 55% 45% 45%;
+                animation: liquid-morph 10s ease-in-out infinite reverse;
+            }
+            .liquid-shape-3 {
+                border-radius: 45% 55% 30% 70% / 60% 20% 80% 40%;
+                animation: liquid-morph 12s ease-in-out infinite;
+            }
+            .text-glow {
+                text-shadow: 0 0 15px rgba(79, 70, 229, 0.6);
+            }
+            .hover-lift {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .hover-lift:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 15px 40px 0 rgba(31, 38, 135, 0.3),
+                            inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+            }
+            .card-depth {
+                position: relative;
+            }
+            .card-depth::before {
+                content: '';
+                position: absolute;
+                inset: -4px;
+                border-radius: inherit;
+                background: linear-gradient(45deg, 
+                            rgba(79, 70, 229, 0.2), 
+                            rgba(16, 185, 129, 0.2), 
+                            rgba(236, 72, 153, 0.2));
+                z-index: -1;
+                filter: blur(8px);
+                opacity: 0.7;
+                animation: rotate-glow 15s ease infinite;
+            }
+            
+            /* 物理化图标样式 - 带厚度和扭曲效果 */
+            .physical-icon {
+                position: relative;
+                transform-style: preserve-3d;
+                perspective: 1000px;
+                transition: transform 0.5s ease;
+            }
+            
+            .physical-icon:hover {
+                transform: rotateX(5deg) rotateY(5deg);
+            }
+            
+            .physical-icon__front {
+                position: relative;
+                z-index: 2;
+                transform: translateZ(8px);
+                transition: all 0.3s ease;
+            }
+            
+            .physical-icon__back {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: inherit;
+                background: inherit;
+                filter: brightness(0.8) blur(1px);
+                transform: translateZ(-8px) rotateX(5deg) rotateY(5deg);
+                opacity: 0.8;
+                z-index: 1;
+                box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            }
+            
+            /* 图标背后的扭曲效果 */
+            .icon-distortion {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 120%;
+                height: 120%;
+                transform: translate(-50%, -50%) translateZ(-16px) rotateX(10deg) rotateY(10deg);
+                border-radius: inherit;
+                filter: blur(4px) contrast(1.2) brightness(0.9);
+                z-index: 0;
+                opacity: 0.6;
+                background: inherit;
+                background-size: cover;
+                background-position: center;
+            }
+            
+            /* 新增模板部分样式 */
+            .stats-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1.5rem;
+            }
+            .testimonial-card {
+                position: relative;
+                padding: 1.5rem;
+                border-radius: 1.5rem;
+            }
+            .testimonial-quote {
+                position: absolute;
+                top: -1rem;
+                right: 1.5rem;
+                font-size: 4rem;
+                opacity: 0.2;
+                line-height: 1;
+            }
+            .pricing-card {
+                transition: all 0.4s ease;
+            }
+            .pricing-card:hover {
+                transform: translateY(-10px);
+            }
+            .pricing-card.highlighted {
+                border: 1px solid rgba(79, 70, 229, 0.5);
+                transform: scale(1.02);
+            }
+            
+            @keyframes liquid-morph {
+                0% { border-radius: 62% 38% 73% 27% / 45% 45% 55% 55%; }
+                25% { border-radius: 52% 48% 33% 67% / 53% 40% 60% 47%; }
+                50% { border-radius: 42% 58% 63% 37% / 57% 60% 40% 43%; }
+                75% { border-radius: 32% 68% 43% 57% / 49% 50% 50% 51%; }
+                100% { border-radius: 62% 38% 73% 27% / 45% 45% 55% 55%; }
+            }
+            @keyframes float {
+                0% { transform: translateY(0px) rotate(0deg); }
+                50% { transform: translateY(-15px) rotate(2deg); }
+                100% { transform: translateY(0px) rotate(0deg); }
+            }
+            @keyframes rotate-glow {
+                0% { filter: blur(8px) hue-rotate(0deg); }
+                50% { filter: blur(10px) hue-rotate(180deg); }
+                100% { transform: blur(8px) hue-rotate(360deg); }
+            }
+            @keyframes background-shift {
+                0% { background-position: 0% 50%; }
+                50% { background-position: 100% 50%; }
+                100% { background-position: 0% 50%; }
+            }
+            .floating {
+                animation: float 6s ease-in-out infinite;
+            }
+            .floating-delay {
+                animation: float 6s ease-in-out 2s infinite;
+            }
+            .floating-slow {
+                animation: float 8s ease-in-out 1s infinite;
+            }
+            .section-divider {
+                height: 1px;
+                background: linear-gradient(90deg, 
+                            rgba(255,255,255,0) 0%, 
+                            rgba(255,255,255,0.1) 50%, 
+                            rgba(255,255,255,0) 100%);
+                margin: 16px 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 min-h-screen font-sans text-light overflow-x-hidden bg-[length:400%_400%] animate-[background-shift_30s_ease_infinite]">
+    <!-- Background Elements with enhanced animation -->
+    <div class="fixed -top-40 -left-40 w-96 h-96 bg-primary/20 liquid-shape blur-3xl floating"></div>
+    <div class="fixed top-1/3 -right-20 w-80 h-80 bg-accent/20 liquid-shape-2 blur-3xl floating-delay"></div>
+    <div class="fixed bottom-0 left-1/4 w-72 h-72 bg-secondary/20 liquid-shape blur-3xl floating"></div>
+    <div class="fixed top-2/3 right-1/3 w-64 h-64 bg-primary/10 liquid-shape-3 blur-3xl floating-slow"></div>
+
+    <!-- Navigation with depth -->
+    <nav class="glass-dark fixed w-full z-50 px-6 py-4 border-b border-white/5">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="text-2xl font-bold text-glow">
+                <span class="text-primary">Liquid</span>Glass
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="hover:text-primary transition-colors relative group">
+                    Home
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#features" class="hover:text-primary transition-colors relative group">
+                    Features
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#showcase" class="hover:text-primary transition-colors relative group">
+                    Showcase
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#pricing" class="hover:text-primary transition-colors relative group">
+                    Pricing
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#testimonials" class="hover:text-primary transition-colors relative group">
+                    Testimonials
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#contact" class="hover:text-primary transition-colors relative group">
+                    Contact
+                    <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </div>
+            <button class="glass px-5 py-2 rounded-full hover:bg-primary/20 transition-all transform hover:scale-105">
+                <i class="fa fa-search mr-2"></i>Search
+            </button>
+            <button class="md:hidden text-xl hover:text-primary transition-colors">
+                <i class="fa fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section with enhanced depth -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center px-6 pt-24">
+        <div class="container mx-auto z-10">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0 relative z-10">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-primary/20 to-accent/20 rounded-3xl blur-xl opacity-30 -z-10"></div>
+                    <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold leading-tight mb-6">
+                        Experience the <span class="text-primary text-glow">Liquid Glass</span> Revolution
+                    </h1>
+                    <p class="text-lg text-slate-300 mb-8 max-w-lg">
+                        A mesmerizing blend of fluid design and glass-like transparency, creating immersive digital experiences that flow naturally.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="glass hover:bg-primary/30 text-white px-8 py-3 rounded-full font-medium hover-lift shadow-lg shadow-primary/10">
+                            Explore
+                        </button>
+                        <button class="glass-dark hover:bg-white/10 text-white px-8 py-3 rounded-full font-medium hover-lift">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <div class="glass rounded-3xl p-1 hover-lift card-depth">
+                        <img src="https://picsum.photos/seed/liquid1/600/400" alt="Liquid glass design showcase with fluid shapes and transparent elements" class="rounded-2xl w-full h-auto shadow-xl">
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 glass p-4 rounded-2xl hover-lift card-depth z-10">
+                        <div class="flex items-center gap-3">
+                            <!-- 带物理厚度的图标 -->
+                            <div class="physical-icon w-12 h-12 rounded-full bg-primary/30 shadow-lg shadow-primary/20">
+                                <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                    <i class="fa fa-tint text-2xl text-primary"></i>
+                                </div>
+                                <div class="physical-icon__back">
+                                    <i class="fa fa-tint text-2xl text-primary/70"></i>
+                                </div>
+                                <div class="icon-distortion" style="background-image: url('https://picsum.photos/seed/liquid1/600/400');"></div>
+                            </div>
+                            <div>
+                                <p class="font-medium">Fluid Motion</p>
+                                <p class="text-sm text-slate-300">Natural transitions</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -top-4 -right-4 w-32 h-32 bg-secondary/10 rounded-full blur-2xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-16 px-6 relative bg-gradient-to-b from-transparent to-slate-900/30">
+        <div class="container mx-auto z-10">
+            <div class="stats-grid">
+                <div class="glass p-6 rounded-2xl text-center hover-lift">
+                    <div class="physical-icon w-16 h-16 rounded-full bg-primary/20 mx-auto mb-4">
+                        <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                            <i class="fa fa-users text-2xl text-primary"></i>
+                        </div>
+                        <div class="physical-icon__back">
+                            <i class="fa fa-users text-2xl text-primary/70"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-2">10K+</h3>
+                    <p class="text-slate-300">Active Users</p>
+                </div>
+                
+                <div class="glass p-6 rounded-2xl text-center hover-lift">
+                    <div class="physical-icon w-16 h-16 rounded-full bg-secondary/20 mx-auto mb-4">
+                        <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                            <i class="fa fa-download text-2xl text-secondary"></i>
+                        </div>
+                        <div class="physical-icon__back">
+                            <i class="fa fa-download text-2xl text-secondary/70"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-2">50K+</h3>
+                    <p class="text-slate-300">Downloads</p>
+                </div>
+                
+                <div class="glass p-6 rounded-2xl text-center hover-lift">
+                    <div class="physical-icon w-16 h-16 rounded-full bg-accent/20 mx-auto mb-4">
+                        <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                            <i class="fa fa-project-diagram text-2xl text-accent"></i>
+                        </div>
+                        <div class="physical-icon__back">
+                            <i class="fa fa-project-diagram text-2xl text-accent/70"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-2">2K+</h3>
+                    <p class="text-slate-300">Projects</p>
+                </div>
+                
+                <div class="glass p-6 rounded-2xl text-center hover-lift">
+                    <div class="physical-icon w-16 h-16 rounded-full bg-primary/20 mx-auto mb-4">
+                        <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                            <i class="fa fa-star text-2xl text-primary"></i>
+                        </div>
+                        <div class="physical-icon__back">
+                            <i class="fa fa-star text-2xl text-primary/70"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-2">4.9/5</h3>
+                    <p class="text-slate-300">Average Rating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section with depth -->
+    <section id="features" class="py-20 px-6 relative">
+        <div class="container mx-auto z-10">
+            <div class="text-center mb-16 relative">
+                <div class="absolute inset-x-0 -top-8 h-1 bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-4">Liquid Glass Features</h2>
+                <p class="text-slate-300 max-w-2xl mx-auto">Discover the unique characteristics that make our liquid glass design stand out from the crowd.</p>
+                <div class="absolute inset-x-0 -bottom-8 h-1 bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="glass rounded-2xl p-8 hover-lift card-depth">
+                    <!-- 带物理厚度的图标 -->
+                    <div class="physical-icon w-16 h-16 rounded-full bg-primary/20 shadow-lg shadow-primary/20 mb-6">
+                        <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                            <i class="fa fa-lightbulb-o text-2xl text-primary"></i>
+                        </div>
+                        <div class="physical-icon__back">
+                            <i class="fa fa-lightbulb-o text-2xl text-primary/70"></i>
+                        </div>
+                        <div class="icon-distortion" style="background-image: url('https://picsum.photos/seed/liquid2/400/300');"></div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Transparent Beauty</h3>
+                    <p class="text-slate-300">Experience the elegance of see-through interfaces that maintain clarity while providing depth and dimension.</p>
+                    <div class="section-divider"></div>
+                    <a href="#" class="text-primary hover:text-primary/80 flex items-center transition-colors">
+                        Learn more <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="glass rounded-2xl p-8 hover-lift card-depth">
+                    <!-- 带物理厚度的图标 -->
+                    <div class="physical-icon w-16 h-16 rounded-full bg-secondary/20 shadow-lg shadow-secondary/20 mb-6">
+                        <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                            <i class="fa fa-random text-2xl text-secondary"></i>
+                        </div>
+                        <div class="physical-icon__back">
+                            <i class="fa fa-random text-2xl text-secondary/70"></i>
+                        </div>
+                        <div class="icon-distortion" style="background-image: url('https://picsum.photos/seed/liquid3/400/300');"></div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Fluid Transitions</h3>
+                    <p class="text-slate-300">Smooth, natural movements that mimic the flow of liquids, creating a more intuitive and pleasing experience.</p>
+                    <div class="section-divider"></div>
+                    <a href="#" class="text-secondary hover:text-secondary/80 flex items-center transition-colors">
+                        Learn more <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="glass rounded-2xl p-8 hover-lift card-depth">
+                    <!-- 带物理厚度的图标 -->
+                    <div class="physical-icon w-16 h-16 rounded-full bg-accent/20 shadow-lg shadow-accent/20 mb-6">
+                        <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                            <i class="fa fa-magic text-2xl text-accent"></i>
+                        </div>
+                        <div class="physical-icon__back">
+                            <i class="fa fa-magic text-2xl text-accent/70"></i>
+                        </div>
+                        <div class="icon-distortion" style="background-image: url('https://picsum.photos/seed/liquid4/400/300');"></div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Adaptive Design</h3>
+                    <p class="text-slate-300">Interfaces that respond and adapt to user interactions, much like liquid takes the shape of its container.</p>
+                    <div class="section-divider"></div>
+                    <a href="#" class="text-accent hover:text-accent/80 flex items-center transition-colors">
+                        Learn more <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="glass rounded-2xl p-8 hover-lift card-depth">
+                    <!-- 带物理厚度的图标 -->
+                    <div class="physical-icon w-16 h-16 rounded-full bg-primary/20 shadow-lg shadow-primary/20 mb-6">
+                        <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                            <i class="fa fa-mobile text-2xl text-primary"></i>
+                        </div>
+                        <div class="physical-icon__back">
+                            <i class="fa fa-mobile text-2xl text-primary/70"></i>
+                        </div>
+                        <div class="icon-distortion" style="background-image: url('https://picsum.photos/seed/liquid5/400/300');"></div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Responsive Flow</h3>
+                    <p class="text-slate-300">Seamless adaptation to any screen size while maintaining the liquid glass aesthetic and functionality.</p>
+                    <div class="section-divider"></div>
+                    <a href="#" class="text-primary hover:text-primary/80 flex items-center transition-colors">
+                        Learn more <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="glass rounded-2xl p-8 hover-lift card-depth">
+                    <!-- 带物理厚度的图标 -->
+                    <div class="physical-icon w-16 h-16 rounded-full bg-secondary/20 shadow-lg shadow-secondary/20 mb-6">
+                        <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                            <i class="fa fa-paint-brush text-2xl text-secondary"></i>
+                        </div>
+                        <div class="physical-icon__back">
+                            <i class="fa fa-paint-brush text-2xl text-secondary/70"></i>
+                        </div>
+                        <div class="icon-distortion" style="background-image: url('https://picsum.photos/seed/liquid6/400/300');"></div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Customizable</h3>
+                    <p class="text-slate-300">Easily adjust colors, transparency levels and animation speeds to match your brand identity.</p>
+                    <div class="section-divider"></div>
+                    <a href="#" class="text-secondary hover:text-secondary/80 flex items-center transition-colors">
+                        Learn more <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="glass rounded-2xl p-8 hover-lift card-depth">
+                    <!-- 带物理厚度的图标 -->
+                    <div class="physical-icon w-16 h-16 rounded-full bg-accent/20 shadow-lg shadow-accent/20 mb-6">
+                        <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                            <i class="fa fa-bolt text-2xl text-accent"></i>
+                        </div>
+                        <div class="physical-icon__back">
+                            <i class="fa fa-bolt text-2xl text-accent/70"></i>
+                        </div>
+                        <div class="icon-distortion" style="background-image: url('https://picsum.photos/seed/liquid7/400/300');"></div>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Performance</h3>
+                    <p class="text-slate-300">Optimized animations and effects that look stunning without compromising on loading times.</p>
+                    <div class="section-divider"></div>
+                    <a href="#" class="text-accent hover:text-accent/80 flex items-center transition-colors">
+                        Learn more <i class="fa fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Showcase Section with enhanced depth -->
+    <section id="showcase" class="py-20 px-6 relative bg-gradient-to-b from-transparent to-slate-900/50">
+        <div class="container mx-auto z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-4">Design Showcase</h2>
+                <p class="text-slate-300 max-w-2xl mx-auto">Explore our collection of liquid glass inspired designs that push the boundaries of digital aesthetics.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Showcase Item 1 -->
+                <div class="glass rounded-2xl overflow-hidden hover-lift card-depth group">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/seed/liquid2/400/300" alt="Liquid glass interface design with smooth curves and transparent elements" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Interface Elements</h3>
+                        <p class="text-slate-300 text-sm">Liquid-inspired UI components that flow seamlessly together.</p>
+                        <div class="mt-4 pt-4 border-t border-white/5">
+                            <span class="inline-block px-3 py-1 text-xs rounded-full bg-primary/20 text-primary">UI Design</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Showcase Item 2 -->
+                <div class="glass rounded-2xl overflow-hidden hover-lift card-depth group">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/seed/liquid3/400/300" alt="Abstract liquid glass artwork with gradient colors and fluid shapes" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Abstract Forms</h3>
+                        <p class="text-slate-300 text-sm">Fluid shapes that evoke the essence of liquid movement.</p>
+                        <div class="mt-4 pt-4 border-t border-white/5">
+                            <span class="inline-block px-3 py-1 text-xs rounded-full bg-accent/20 text-accent">Digital Art</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Showcase Item 3 -->
+                <div class="glass rounded-2xl overflow-hidden hover-lift card-depth group">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/seed/liquid4/400/300" alt="Liquid glass mobile application design with transparent layers" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Mobile Experiences</h3>
+                        <p class="text-slate-300 text-sm">Glass-like interfaces optimized for touch interactions.</p>
+                        <div class="mt-4 pt-4 border-t border-white/5">
+                            <span class="inline-block px-3 py-1 text-xs rounded-full bg-secondary/20 text-secondary">Mobile UI</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Showcase Item 4 -->
+                <div class="glass rounded-2xl overflow-hidden hover-lift card-depth group">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/seed/liquid5/400/300" alt="Dashboard design with liquid glass elements" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Data Visualization</h3>
+                        <p class="text-slate-300 text-sm">Information displays with transparent layers and fluid transitions.</p>
+                        <div class="mt-4 pt-4 border-t border-white/5">
+                            <span class="inline-block px-3 py-1 text-xs rounded-full bg-primary/20 text-primary">Dashboards</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Showcase Item 5 -->
+                <div class="glass rounded-2xl overflow-hidden hover-lift card-depth group">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/seed/liquid6/400/300" alt="E-commerce interface with liquid glass design" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Commerce Interfaces</h3>
+                        <p class="text-slate-300 text-sm">Shopping experiences with glass-like product displays.</p>
+                        <div class="mt-4 pt-4 border-t border-white/5">
+                            <span class="inline-block px-3 py-1 text-xs rounded-full bg-accent/20 text-accent">E-commerce</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Showcase Item 6 -->
+                <div class="glass rounded-2xl overflow-hidden hover-lift card-depth group">
+                    <div class="h-56 overflow-hidden">
+                        <img src="https://picsum.photos/seed/liquid7/400/300" alt="Media player with liquid glass controls" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Media Controls</h3>
+                        <p class="text-slate-300 text-sm">Audio and video interfaces with fluid control elements.</p>
+                        <div class="mt-4 pt-4 border-t border-white/5">
+                            <span class="inline-block px-3 py-1 text-xs rounded-full bg-secondary/20 text-secondary">Media</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 px-6 relative">
+        <div class="container mx-auto z-10">
+            <div class="text-center mb-16 relative">
+                <div class="absolute inset-x-0 -top-8 h-1 bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-4">Pricing Plans</h2>
+                <p class="text-slate-300 max-w-2xl mx-auto">Choose the perfect plan to unlock the full potential of Liquid Glass design for your projects.</p>
+                <div class="absolute inset-x-0 -bottom-8 h-1 bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Basic Plan -->
+                <div class="glass rounded-2xl p-8 hover-lift card-depth pricing-card">
+                    <h3 class="text-2xl font-bold mb-2">Basic</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">$29</span>
+                        <span class="text-slate-400">/month</span>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <div class="physical-icon w-6 h-6 rounded-full bg-secondary/20 mr-3 mt-0.5 flex-shrink-0">
+                                <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                    <i class="fa fa-check text-xs text-secondary"></i>
+                                </div>
+                                <div class="physical-icon__back">
+                                    <i class="fa fa-check text-xs text-secondary/70"></i>
+                                </div>
+                            </div>
+                            <span>Access to basic components</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="physical-icon w-6 h-6 rounded-full bg-secondary/20 mr-3 mt-0.5 flex-shrink-0">
+                                <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                    <i class="fa fa-check text-xs text-secondary"></i>
+                                </div>
+                                <div class="physical-icon__back">
+                                    <i class="fa fa-check text-xs text-secondary/70"></i>
+                                </div>
+                            </div>
+                            <span>5 project licenses</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="physical-icon w-6 h-6 rounded-full bg-secondary/20 mr-3 mt-0.5 flex-shrink-0">
+                                <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                    <i class="fa fa-check text-xs text-secondary"></i>
+                                </div>
+                                <div class="physical-icon__back">
+                                    <i class="fa fa-check text-xs text-secondary/70"></i>
+                                </div>
+                            </div>
+                            <span>Email support</span>
+                        </li>
+                        <li class="flex items-start text-slate-500">
+                            <div class="w-6 h-6 rounded-full bg-slate-700 mr-3 mt-0.5 flex-shrink-0 flex items-center justify-center">
+                                <i class="fa fa-times text-xs"></i>
+                            </div>
+                            <span>Advanced animations</span>
+                        </li>
+                        <li class="flex items-start text-slate-500">
+                            <div class="w-6 h-6 rounded-full bg-slate-700 mr-3 mt-0.5 flex-shrink-0 flex items-center justify-center">
+                                <i class="fa fa-times text-xs"></i>
+                            </div>
+                            <span>Customization tools</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full glass hover:bg-white/10 text-white py-3 rounded-full font-medium hover-lift">
+                        Get Started
+                    </button>
+                </div>
+                
+                <!-- Pro Plan -->
+                <div class="glass rounded-2xl p-8 hover-lift card-depth pricing-card highlighted">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-primary text-white text-sm font-medium px-4 py-1 rounded-full">
+                        Most Popular
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Pro</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">$79</span>
+                        <span class="text-slate-400">/month</span>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <div class="physical-icon w-6 h-6 rounded-full bg-secondary/20 mr-3 mt-0.5 flex-shrink-0">
+                                <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                    <i class="fa fa-check text-xs text-secondary"></i>
+                                </div>
+                                <div class="physical-icon__back">
+                                    <i class="fa fa-check text-xs text-secondary/70"></i>
+                                </div>
+                            </div>
+                            <span>All Basic features</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="physical-icon w-6 h-6 rounded-full bg-secondary/20 mr-3 mt-0.5 flex-shrink-0">
+                                <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                    <i class="fa fa-check text-xs text-secondary"></i>
+                                </div>
+                                <div class="physical-icon__back">
+                                    <i class="fa fa-check text-xs text-secondary/70"></i>
+                                </div>
+                            </div>
+                            <span>Unlimited projects</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="physical-icon w-6 h-6 rounded-full bg-secondary/20 mr-3 mt-0.5 flex-shrink-0">
+                                <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                    <i class="fa fa-check text-xs text-secondary"></i>
+                                </div>
+                                <div class="physical-icon__back">
+                                    <i class="fa fa-check text-xs text-secondary/70"></i>
+                                </div>
+                            </div>
+                            <span>Priority support</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="physical-icon w-6 h-6 rounded-full bg-secondary/20 mr-3 mt-0.5 flex-shrink-0">
+                                <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                    <i class="fa fa-check text-xs text-secondary"></i>
+                                </div>
+                                <div class="physical-icon__back">
+                                    <i class="fa fa-check text-xs text-secondary/70"></i>
+                                </div>
+                            </div>
+                            <span>Advanced animations</span>
+                        </li>
+                        <li class="flex items-start text-slate-500">
+                            <div class="w-6 h-6 rounded-full bg-slate-700 mr-3 mt-0.5 flex-shrink-0 flex items-center justify-center">
+                                <i class="fa fa-times text-xs"></i>
+                            </div>
+                            <span>Customization tools</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full glass bg-primary hover:bg-primary/80 text-white py-3 rounded-full font-medium hover-lift shadow-lg shadow-primary/20">
+                        Get Started
+                    </button>
+                </div>
+                
+                <!-- Enterprise Plan -->
+                <div class="glass rounded-2xl p-8 hover-lift card-depth pricing-card">
+                    <h3 class="text-2xl font-bold mb-2">Enterprise</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">$199</span>
+                        <span class="text-slate-400">/month</span>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-start">
+                            <div class="physical-icon w-6 h-6 rounded-full bg-secondary/20 mr-3 mt-0.5 flex-shrink-0">
+                                <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                    <i class="fa fa-check text-xs text-secondary"></i>
+                                </div>
+                                <div class="physical-icon__back">
+                                    <i class="fa fa-check text-xs text-secondary/70"></i>
+                                </div>
+                            </div>
+                            <span>All Pro features</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="physical-icon w-6 h-6 rounded-full bg-secondary/20 mr-3 mt-0.5 flex-shrink-0">
+                                <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                    <i class="fa fa-check text-xs text-secondary"></i>
+                                </div>
+                                <div class="physical-icon__back">
+                                    <i class="fa fa-check text-xs text-secondary/70"></i>
+                                </div>
+                            </div>
+                            <span>Team accounts (10+)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="physical-icon w-6 h-6 rounded-full bg-secondary/20 mr-3 mt-0.5 flex-shrink-0">
+                                <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                    <i class="fa fa-check text-xs text-secondary"></i>
+                                </div>
+                                <div class="physical-icon__back">
+                                    <i class="fa fa-check text-xs text-secondary/70"></i>
+                                </div>
+                            </div>
+                            <span>24/7 dedicated support</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="physical-icon w-6 h-6 rounded-full bg-secondary/20 mr-3 mt-0.5 flex-shrink-0">
+                                <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                    <i class="fa fa-check text-xs text-secondary"></i>
+                                </div>
+                                <div class="physical-icon__back">
+                                    <i class="fa fa-check text-xs text-secondary/70"></i>
+                                </div>
+                            </div>
+                            <span>Advanced animations</span>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="physical-icon w-6 h-6 rounded-full bg-secondary/20 mr-3 mt-0.5 flex-shrink-0">
+                                <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                    <i class="fa fa-check text-xs text-secondary"></i>
+                                </div>
+                                <div class="physical-icon__back">
+                                    <i class="fa fa-check text-xs text-secondary/70"></i>
+                                </div>
+                            </div>
+                            <span>Customization tools</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full glass hover:bg-white/10 text-white py-3 rounded-full font-medium hover-lift">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 px-6 relative bg-gradient-to-b from-transparent to-slate-900/50">
+        <div class="container mx-auto z-10">
+            <div class="text-center mb-16 relative">
+                <div class="absolute inset-x-0 -top-8 h-1 bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-4">What Our Users Say</h2>
+                <p class="text-slate-300 max-w-2xl mx-auto">Discover how designers and developers are using Liquid Glass to transform their digital experiences.</p>
+                <div class="absolute inset-x-0 -bottom-8 h-1 bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="glass testimonial-card hover-lift card-depth">
+                    <div class="testimonial-quote text-primary">"</div>
+                    <p class="text-slate-300 mb-6 relative z-10">The liquid glass effect has completely transformed our app's user interface. Our users love the smooth, modern feel and we've seen a noticeable increase in engagement.</p>
+                    <div class="flex items-center">
+                        <img src="https://picsum.photos/seed/user1/100/100" alt="User avatar" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold">Sarah Johnson</h4>
+                            <p class="text-sm text-slate-400">UX Designer, TechCorp</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="glass testimonial-card hover-lift card-depth">
+                    <div class="testimonial-quote text-secondary">"</div>
+                    <p class="text-slate-300 mb-6 relative z-10">Implementing the Liquid Glass components was surprisingly easy, and the results are stunning. Our dashboard now has a depth and elegance we couldn't achieve before.</p>
+                    <div class="flex items-center">
+                        <img src="https://picsum.photos/seed/user2/100/100" alt="User avatar" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold">Michael Chen</h4>
+                            <p class="text-sm text-slate-400">Frontend Developer, DataFlow</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="glass testimonial-card hover-lift card-depth">
+                    <div class="testimonial-quote text-accent">"</div>
+                    <p class="text-slate-300 mb-6 relative z-10">The physical icons with their subtle depth have added a level of polish to our product that clients are consistently commenting on. It's the little details that make all the difference.</p>
+                    <div class="flex items-center">
+                        <img src="https://picsum.photos/seed/user3/100/100" alt="User avatar" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold">Emma Rodriguez</h4>
+                            <p class="text-sm text-slate-400">Product Manager, CreativeStudio</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 px-6 relative">
+        <div class="container mx-auto z-10 max-w-3xl">
+            <div class="text-center mb-16 relative">
+                <div class="absolute inset-x-0 -top-8 h-1 bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-4">Frequently Asked Questions</h2>
+                <p class="text-slate-300 max-w-2xl mx-auto">Find answers to common questions about Liquid Glass design and implementation.</p>
+                <div class="absolute inset-x-0 -bottom-8 h-1 bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+            </div>
+            
+            <div class="space-y-6">
+                <!-- FAQ Item 1 -->
+                <div class="glass rounded-2xl overflow-hidden">
+                    <button class="w-full flex justify-between items-center p-6 text-left focus:outline-none faq-toggle">
+                        <span class="text-lg font-medium">How do I implement Liquid Glass effects in my project?</span>
+                        <div class="physical-icon w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                            <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                <i class="fa fa-plus text-primary"></i>
+                            </div>
+                            <div class="physical-icon__back">
+                                <i class="fa fa-plus text-primary/70"></i>
+                            </div>
+                        </div>
+                    </button>
+                    <div class="p-6 pt-0 text-slate-300 border-t border-white/5 faq-content hidden">
+                        <p>Implementing Liquid Glass effects is straightforward using our provided CSS classes and components. Simply include the necessary styles in your project and apply the glass, hover-lift, and card-depth classes to your elements. Our documentation provides detailed examples for different use cases.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 2 -->
+                <div class="glass rounded-2xl overflow-hidden">
+                    <button class="w-full flex justify-between items-center p-6 text-left focus:outline-none faq-toggle">
+                        <span class="text-lg font-medium">Are Liquid Glass effects compatible with all browsers?</span>
+                        <div class="physical-icon w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                            <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                <i class="fa fa-plus text-primary"></i>
+                            </div>
+                            <div class="physical-icon__back">
+                                <i class="fa fa-plus text-primary/70"></i>
+                            </div>
+                        </div>
+                    </button>
+                    <div class="p-6 pt-0 text-slate-300 border-t border-white/5 faq-content hidden">
+                        <p>Liquid Glass effects work best in modern browsers that support CSS backdrop-filter and 3D transforms, including Chrome, Firefox, Safari, and Edge. For older browsers, we provide fallbacks that maintain a similar aesthetic without the advanced effects.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 3 -->
+                <div class="glass rounded-2xl overflow-hidden">
+                    <button class="w-full flex justify-between items-center p-6 text-left focus:outline-none faq-toggle">
+                        <span class="text-lg font-medium">Can I customize the colors and transparency of the glass effects?</span>
+                        <div class="physical-icon w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                            <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                <i class="fa fa-plus text-primary"></i>
+                            </div>
+                            <div class="physical-icon__back">
+                                <i class="fa fa-plus text-primary/70"></i>
+                            </div>
+                        </div>
+                    </button>
+                    <div class="p-6 pt-0 text-slate-300 border-t border-white/5 faq-content hidden">
+                        <p>Absolutely! The Liquid Glass system is designed to be fully customizable. You can easily modify the color variables, adjust transparency levels, and tweak the blur radius to match your brand's color scheme and design requirements.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ Item 4 -->
+                <div class="glass rounded-2xl overflow-hidden">
+                    <button class="w-full flex justify-between items-center p-6 text-left focus:outline-none faq-toggle">
+                        <span class="text-lg font-medium">Do the animations affect performance on mobile devices?</span>
+                        <div class="physical-icon w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                            <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                <i class="fa fa-plus text-primary"></i>
+                            </div>
+                            <div class="physical-icon__back">
+                                <i class="fa fa-plus text-primary/70"></i>
+                            </div>
+                        </div>
+                    </button>
+                    <div class="p-6 pt-0 text-slate-300 border-t border-white/5 faq-content hidden">
+                        <p>We've optimized all animations to be performance-friendly, even on mobile devices. The effects use CSS transforms and opacity changes that are hardware-accelerated. Additionally, you can adjust animation durations and disable certain effects for mobile if needed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6 relative bg-gradient-to-b from-transparent to-slate-900/50">
+        <div class="container mx-auto z-10">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16 relative">
+                    <div class="absolute inset-x-0 -top-8 h-1 bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+                    <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-4">Get In Touch</h2>
+                    <p class="text-slate-300 max-w-2xl mx-auto">Have questions about Liquid Glass? Reach out to our team and we'll get back to you soon.</p>
+                    <div class="absolute inset-x-0 -bottom-8 h-1 bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="glass rounded-2xl p-8 hover-lift card-depth">
+                        <h3 class="text-2xl font-bold mb-6">Send us a message</h3>
+                        <form>
+                            <div class="mb-6">
+                                <label for="name" class="block text-sm font-medium mb-2">Your Name</label>
+                                <input type="text" id="name" class="w-full glass-dark border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-primary transition-colors" placeholder="John Doe">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="email" class="block text-sm font-medium mb-2">Email Address</label>
+                                <input type="email" id="email" class="w-full glass-dark border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-primary transition-colors" placeholder="john@example.com">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="subject" class="block text-sm font-medium mb-2">Subject</label>
+                                <input type="text" id="subject" class="w-full glass-dark border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-primary transition-colors" placeholder="How can we help?">
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="message" class="block text-sm font-medium mb-2">Message</label>
+                                <textarea id="message" rows="4" class="w-full glass-dark border border-white/10 rounded-lg px-4 py-3 focus:outline-none focus:border-primary transition-colors" placeholder="Tell us more about your project or question..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="glass bg-primary hover:bg-primary/80 text-white px-8 py-3 rounded-full font-medium hover-lift shadow-lg shadow-primary/20 transform hover:scale-105 transition-all">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="flex flex-col justify-between">
+                        <div class="glass rounded-2xl p-8 hover-lift card-depth mb-8">
+                            <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <div class="physical-icon w-12 h-12 rounded-full bg-primary/20 shadow-lg shadow-primary/20 mr-4 flex-shrink-0">
+                                        <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                            <i class="fa fa-map-marker text-xl text-primary"></i>
+                                        </div>
+                                        <div class="physical-icon__back">
+                                            <i class="fa fa-map-marker text-xl text-primary/70"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold mb-1">Location</h4>
+                                        <p class="text-slate-300">123 Design Avenue, Creative District<br>San Francisco, CA 94107</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="physical-icon w-12 h-12 rounded-full bg-primary/20 shadow-lg shadow-primary/20 mr-4 flex-shrink-0">
+                                        <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                            <i class="fa fa-envelope text-xl text-primary"></i>
+                                        </div>
+                                        <div class="physical-icon__back">
+                                            <i class="fa fa-envelope text-xl text-primary/70"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold mb-1">Email</h4>
+                                        <p class="text-slate-300">info@liquidglass.com<br>support@liquidglass.com</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="physical-icon w-12 h-12 rounded-full bg-primary/20 shadow-lg shadow-primary/20 mr-4 flex-shrink-0">
+                                        <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                            <i class="fa fa-phone text-xl text-primary"></i>
+                                        </div>
+                                        <div class="physical-icon__back">
+                                            <i class="fa fa-phone text-xl text-primary/70"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold mb-1">Phone</h4>
+                                        <p class="text-slate-300">+1 (555) 123-4567<br>+1 (555) 987-6543</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="glass rounded-2xl p-8 hover-lift card-depth">
+                            <h3 class="text-2xl font-bold mb-6">Business Hours</h3>
+                            
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span class="text-slate-300">Monday - Friday</span>
+                                    <span>9:00 AM - 6:00 PM</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-300">Saturday</span>
+                                    <span>10:00 AM - 4:00 PM</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-300">Sunday</span>
+                                    <span>Closed</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-300">Holidays</span>
+                                    <span>Closed</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-6 pt-6 border-t border-white/5">
+                                <p class="text-slate-300 mb-4">Need urgent assistance outside business hours?</p>
+                                <a href="#" class="text-primary hover:text-primary/80 flex items-center transition-colors">
+                                    Contact our emergency support <i class="fa fa-arrow-right ml-2"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section with depth -->
+    <section class="py-20 px-6 relative">
+        <div class="container mx-auto z-10">
+            <div class="glass rounded-3xl p-12 max-w-4xl mx-auto text-center relative overflow-hidden card-depth">
+                <!-- Decorative element -->
+                <div class="absolute -top-20 -right-20 w-64 h-64 bg-primary/20 liquid-shape blur-3xl"></div>
+                <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-accent/20 liquid-shape-2 blur-3xl"></div>
+                
+                <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold mb-6 relative z-10">Ready to Experience Liquid Glass?</h2>
+                <p class="text-slate-300 mb-8 max-w-2xl mx-auto relative z-10">Join our community of designers and developers exploring the future of digital aesthetics with liquid glass principles.</p>
+                
+                <button class="glass bg-primary hover:bg-primary/80 text-white px-10 py-4 rounded-full font-medium text-lg hover-lift relative z-10 shadow-xl shadow-primary/20 transform hover:scale-105 transition-all">
+                    Get Started Now
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer with depth -->
+    <footer class="glass-dark py-12 px-6 relative border-t border-white/5">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="text-2xl font-bold text-glow mb-4">
+                        <span class="text-primary">Liquid</span>Glass
+                    </div>
+                    <p class="text-slate-400 mb-4">Pioneering the future of digital design with liquid glass aesthetics.</p>
+                    <div class="flex space-x-4">
+                        <!-- 带物理厚度的社交媒体图标 -->
+                        <div class="physical-icon w-10 h-10 rounded-full flex items-center justify-center text-slate-400 hover:text-primary hover:bg-white/5 transition-all">
+                            <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                <i class="fa fa-twitter"></i>
+                            </div>
+                            <div class="physical-icon__back">
+                                <i class="fa fa-twitter text-slate-500"></i>
+                            </div>
+                        </div></div>
+                        <div class="physical-icon w-10 h-10 rounded-full flex items-center justify-center text-slate-400 hover:text-primary hover:bg-white/5 transition-all">
+                            <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                <i class="fa fa-instagram"></i>
+                            </div>
+                            <div class="physical-icon__back">
+                                <i class="fa fa-instagram text-slate-500"></i>
+                            </div>
+                        </div>
+                        <div class="physical-icon w-10 h-10 rounded-full flex items-center justify-center text-slate-400 hover:text-primary hover:bg-white/5 transition-all">
+                            <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                <i class="fa fa-dribbble"></i>
+                            </div>
+                            <div class="physical-icon__back">
+                                <i class="fa fa-dribbble text-slate-500"></i>
+                            </div>
+                        </div>
+                        <div class="physical-icon w-10 h-10 rounded-full flex items-center justify-center text-slate-400 hover:text-primary hover:bg-white/5 transition-all">
+                            <div class="physical-icon__front w-full h-full flex items-center justify-center">
+                                <i class="fa fa-behance"></i>
+                            </div>
+                            <div class="physical-icon__back">
+                                <i class="fa fa-behance text-slate-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-slate-400 hover:text-primary transition-colors">Home</a></li>
+                        <li><a href="#features" class="text-slate-400 hover:text-primary transition-colors">Features</a></li>
+                        <li><a href="#showcase" class="text-slate-400 hover:text-primary transition-colors">Gallery</a></li>
+                        <li><a href="#pricing" class="text-slate-400 hover:text-primary transition-colors">Pricing</a></li>
+                        <li><a href="#contact" class="text-slate-400 hover:text-primary transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-slate-400 hover:text-primary transition-colors">Documentation</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-primary transition-colors">Tutorials</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-primary transition-colors">Blog</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-primary transition-colors">Community</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-primary transition-colors">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-slate-400 hover:text-primary transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-primary transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-primary transition-colors">License Agreement</a></li>
+                        <li><a href="#" class="text-slate-400 hover:text-primary transition-colors">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-700 pt-8 text-center text-slate-500">
+                <p>&copy; 2023 Liquid Glass Design. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Add scroll effect for navigation
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('backdrop-blur-xl', 'shadow-lg', 'shadow-black/20');
+                nav.classList.remove('backdrop-blur-md');
+            } else {
+                nav.classList.remove('backdrop-blur-xl', 'shadow-lg', 'shadow-black/20');
+                nav.classList.add('backdrop-blur-md');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href'))?.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add mouse movement effect for background elements
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+            const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+            
+            document.querySelectorAll('.liquid-shape, .liquid-shape-2, .liquid-shape-3').forEach(el => {
+                el.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            });
+            
+            // 让图标随鼠标轻微旋转，增强3D感
+            document.querySelectorAll('.physical-icon').forEach(icon => {
+                const iconMoveX = (e.clientX - window.innerWidth / 2) * 0.005;
+                const iconMoveY = (e.clientY - window.innerHeight / 2) * 0.005;
+                icon.style.transform = `rotateY(${iconMoveX}deg) rotateX(${-iconMoveY}deg)`;
+            });
+        });
+
+        // FAQ toggle functionality
+        document.querySelectorAll('.faq-toggle').forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('i');
+                
+                // Toggle current FAQ
+                content.classList.toggle('hidden');
+                icon.classList.toggle('fa-plus');
+                icon.classList.toggle('fa-minus');
+                
+                // Close other FAQs
+                document.querySelectorAll('.faq-toggle').forEach(otherToggle => {
+                    if (otherToggle !== toggle) {
+                        const otherContent = otherToggle.nextElementSibling;
+                        const otherIcon = otherToggle.querySelector('i');
+                        
+                        if (!otherContent.classList.contains('hidden')) {
+                            otherContent.classList.add('hidden');
+                            otherIcon.classList.remove('fa-minus');
+                            otherIcon.classList.add('fa-plus');
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+    
